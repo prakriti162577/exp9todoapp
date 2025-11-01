@@ -1,115 +1,102 @@
+# 📝 To-Do List App with SQLite (Expo Go)
 
-## 📝 To-Do List App with Firebase Firestore (Expo Go)
+## 📱 Overview
 
-### 📱 Overview
-
-This is a real-time, multi-device to-do list app built using **React Native with Expo Go** and **Firebase Firestore**. It allows users to add, view, update, and delete tasks with live sync across devices. Tasks are grouped by status: ⏳ Pending and ✅ Done, with timestamps and offline support.
+This is a simple, offline-capable to-do list app built using **React Native with Expo Go** and **SQLite**. It allows users to add, view, and delete tasks locally on their device. Tasks are stored in a persistent SQLite database and displayed in a clean, scrollable list.
 
 ---
 
-### 🚀 Features
+## 🚀 Features
 
-- ✅ Add tasks with status and timestamp  
-- 🔄 Real-time sync across devices using Firestore  
-- ⏳ Toggle task status between Pending and Done  
-- 🗑️ Delete tasks with confirmation  
-- 🕒 View creation time and completion history  
-- 📶 Offline mode support  
+- ✅ Add tasks with instant local storage
+- 📥 View tasks from SQLite database
+- 🗑️ Delete tasks with confirmation
+- 🕒 Tasks ordered by most recent
+- 📶 Fully offline — no internet required
 - 📱 Compatible with Expo Go (no native build required)
 
 ---
 
-### 🔧 Tech Stack
+## 🔧 Tech Stack
 
-- **React Native (Expo Go)**  
-- **Firebase Firestore**  
-- **JavaScript**  
-- **Ionicons** for icons  
+- **React Native (Expo Go)**
+- **expo-sqlite**
+- **JavaScript**
+- **Ionicons** for icons
 - **Expo CLI** for development
 
 ---
 
-### 📦 Installation & Setup
+## 📦 Installation & Setup
 
-#### 1. Clone the Repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/your-username/todo-firestore-app.git
-cd todo-firestore-app
+git clone https://github.com/your-username/todo-sqlite-app.git
+cd todo-sqlite-app
 ```
 
-#### 2. Install Dependencies
+### 2. Install Dependencies
 
 ```bash
 npm install
-npx expo install firebase
-```
-
-#### 3. Firebase Setup
-
-- Create a Firebase project at [firebase.google.com](https://firebase.google.com)  
-- Enable **Firestore Database**  
-- Register your Android app in Firebase Console  
-- Add `"package": "com.yourname.todolist"` to `app.json`  
-- Copy your Firebase credentials into `firebaseConfig.js`:
-
-```js
-const firebaseConfig = {
-  apiKey: '',
-  authDomain: 'your-project-id.firebaseapp.com',
-  projectId: 'your-project-id',
-  storageBucket: 'your-project-id.appspot.com',
-  messagingSenderId: 'your-sender-id',
-  appId: 'your-app-id',
-};
+npx expo install expo-sqlite
 ```
 
 ---
 
-### ▶️ Running the App
+## ▶️ Running the App
 
 ```bash
 npx expo start
 ```
 
-- Scan the QR code using **Expo Go** on your mobile device  
+- Scan the QR code using **Expo Go** on your mobile device
 - Ensure your phone and computer are on the same Wi-Fi network
 
 ---
 
-### 📁 Project Structure
+## 📁 Project Structure
 
 ```
-├── App.js                # Main app logic
-├── firebaseConfig.js     # Firebase initialization
+├── App.js                # Main app logic with SQLite integration
 ├── assets/               # Icons and splash images
 ├── app.json              # Expo configuration
+├── package.json          # Project metadata and dependencies
+├── README.md             # Project documentation
 ```
 
 ---
 
-### 🧪 Testing Checklist
+## 🧠 How It Works
 
-- [x] Add task → appears instantly  
-- [x] Toggle status → moves between sections  
-- [x] Delete task → removed from Firestore  
-- [x] View timestamps → accurate and readable  
-- [x] Offline mode → changes sync when reconnected  
-- [x] Multi-device → real-time sync confirmed
+- On first launch, the app creates a `tasks` table in SQLite
+- Tasks are inserted, retrieved, and deleted using SQL queries
+- The list updates instantly and persists across app restarts
 
 ---
 
-### 📌 Future Enhancements
+## 🧪 Testing Checklist
 
-- 🔍 Search bar to filter tasks  
-- 🔐 Firebase Auth for user login  
-- 📊 Task stats and analytics  
-- 📅 Due dates and reminders  
+- [x] Add task → appears instantly
+- [x] View task → persists after app restart
+- [x] Delete task → removed from database
+- [x] Offline mode → works without internet
+- [x] Task order → newest first
+
+---
+
+## 📌 Future Enhancements
+
+- ⏳ Add status field (Pending / Done)
+- 🔍 Search bar to filter tasks
+- 📅 Add timestamps and due dates
+- 🔄 Sync with cloud (Firestore or local backup)
 - 🌙 Dark mode toggle
 
 ---
 
-### 👨‍💻 Author
+## 👨‍💻 Author
 
 **Prakriti Ranjan**  
-Second-year college student passionate about scalable app development, cloud integration, and clean code workflows.
+Second-year college student focused on scalable app development, clean code workflows, and offline-first architecture.
